@@ -1,14 +1,21 @@
 package main
 
 import (
+	"cmp"
 	"fmt"
 	"maps"
 	"slices"
 	"strconv"
+
+	"aoc2026/coll"
 )
 
 type freq struct {
 	ID, Count int
+}
+
+func sortAsc(a, b freq) int {
+	return cmp.Compare(a.Count, b.Count)
 }
 
 func freqSort(items []string) []int {
@@ -25,14 +32,10 @@ func freqSort(items []string) []int {
 		}
 	}
 
-	sortedTotals := slices.SortedFunc(maps.Values(totals), func(a, b freq) int {
-		return a.Count - b.Count
-	})
-
-	ids := make([]int, len(sortedTotals))
-	for i, item := range sortedTotals {
-		ids[i] = item.ID
-	}
+	sortedFreqs := slices.SortedFunc(maps.Values(totals), sortAsc)
+	ids := coll.Iter(sortedFreqs).
+		Map(func(f freq) int { return f.ID }).
+		Collect()
 
 	return ids
 }
