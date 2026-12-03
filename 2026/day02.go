@@ -14,18 +14,11 @@ var pos = map[rune]int{
 	'v': 5,
 }
 
-func delta(start, end rune) int {
-	if end == start {
-		return 6
-	}
-	return (6 + pos[end] - pos[start]) % 6
-}
-
 func simpleDistance(prog string) int {
 	dist := 0
 	start := 'r'
 	for _, end := range prog {
-		dist += delta(start, end)
+		dist += ((5 + pos[end] - pos[start]) % 6) + 1
 		start = end
 	}
 	return dist
