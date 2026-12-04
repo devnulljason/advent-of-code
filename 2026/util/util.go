@@ -1,4 +1,4 @@
-package main
+package util
 
 import (
 	"bufio"
@@ -6,17 +6,17 @@ import (
 	"os"
 )
 
-func handleErr(err error) {
+func HandleErr(err error) {
 	if err != nil {
 		log.Fatalf("encountered error: %v", err)
 	}
 }
 
-func readAll(path string) []string {
+func ReadAll(path string) []string {
 	f, err := os.Open(path)
-	handleErr(err)
+	HandleErr(err)
 	defer func() {
-		handleErr(f.Close())
+		HandleErr(f.Close())
 	}()
 
 	scanner := bufio.NewScanner(f)
@@ -24,7 +24,7 @@ func readAll(path string) []string {
 	for scanner.Scan() {
 		lines = append(lines, scanner.Text())
 	}
-	handleErr(scanner.Err())
+	HandleErr(scanner.Err())
 
 	return lines
 }

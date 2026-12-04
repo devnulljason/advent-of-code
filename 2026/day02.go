@@ -3,6 +3,8 @@ package main
 import (
 	"fmt"
 	"slices"
+
+	"aoc2026/util"
 )
 
 var pos = map[rune]int{
@@ -33,7 +35,7 @@ func optimalDistance(prog string) int {
 }
 
 func dayTwo() {
-	input := readAll("./inputs/02.txt")[0]
+	input := util.ReadAll("./inputs/02.txt")[0]
 	fmt.Println("Part 1:", simpleDistance(input))
 	fmt.Println("Part 2:", optimalDistance(input))
 }

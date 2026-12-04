@@ -8,6 +8,7 @@ import (
 	"strconv"
 
 	"aoc2026/coll"
+	"aoc2026/util"
 )
 
 type freq struct {
@@ -27,13 +28,14 @@ func freqSort(items []string) []int {
 			totals[item] = curr
 		} else {
 			id, err := strconv.Atoi(item)
-			handleErr(err)
+			util.HandleErr(err)
 			totals[item] = freq{ID: id, Count: 1}
 		}
 	}
 
 	sortedFreqs := slices.SortedFunc(maps.Values(totals), sortAsc)
-	ids := coll.Iter(sortedFreqs).
+	ids := coll.
+		Iter(sortedFreqs).
 		Map(func(f freq) int { return f.ID }).
 		Collect()
 
@@ -57,7 +59,7 @@ func minProduct(ids []int) int {
 }
 
 func dayOne() {
-	freqs := freqSort(readAll("./inputs/01.txt"))
+	freqs := freqSort(util.ReadAll("./inputs/01.txt"))
 
 	fmt.Println("Part 1:", maxProduct(freqs))
 	fmt.Println("Part 2:", minProduct(freqs))
